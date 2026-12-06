@@ -147,7 +147,7 @@ python update_packs.py --note "GTNH 2.9.1 图标"
 | 源质 | 按 `aspect-images.tsv` 取图 + 烘颜色 | 约 3 秒 |
 | 同步 | 三个库的 sha256 写回 `AEMobileApp/src/iconpack.ts` | 1 秒 |
 | 备份 | 把三个库同步一份到 `AEMobildAll/iconpack/` | 视磁盘 |
-| 打包 | `AEMobileApp/buildiconpack.py --out <更新仓库>/ae` | 约 2 分钟（186MB 要 gzip） |
+| 打包 | `pack_icons.py --out <更新仓库>/ae --mode all` | 约 10 秒（整包 gzip + 分片） |
 
 只更新其中一类：
 

@@ -173,7 +173,7 @@ python update_packs.py --note "GTNH 2.9.1 图标"
 
 只更新某几库：`--only essentia` / `--only fluids,essentia --no-pack`。
 
-### 0.4 出包（在线更新渠道已弃用，见根目录 `AGENTS.md` §2）
+### 0.4 出 APK（仅在需要内置图标库时）
 
 ```bash
 # 需要随包分发时再出 APK
@@ -206,7 +206,8 @@ D:/Develop/Game/AEMobildAll/
 ```
 
 图标数据（`items.db` / `fluids.db` / `essentia.db`）在 `AEMobileApp/assets/`。
-在线更新包渠道已弃用（见根目录 `AGENTS.md` §2），图标库不再推送到远端仓库。
+图标库不进公开仓库，通过自建更新源分发：产物推到 `D:\Develop\Game\update\dsmgtnhupdate\ae`
+（远端 `git.dafeimao.net/huaxidesu/dsmgtnhupdate`；推送走 SSH，HTTPS 口令认证会失败）。
 
 ### 本机路径（2026-10-29 核对，换机器只改 `pack_config.json`）
 
@@ -214,9 +215,9 @@ D:/Develop/Game/AEMobildAll/
 |---|---|
 | 工作根目录 | `D:\Develop\Game\AEMobildAll` |
 | 图标库本地副本（**不进 git**） | `D:\Develop\Game\AEMobildAll\iconpack`（`embed_pack.py` 默认从此处取） |
-| 更新包输出 | **已弃用**（原在线更新渠道停用，见根目录 `AGENTS.md` §2） |
-| **游戏客户端**（导出图标的那个实例） | `D:\Game\Minecraft\MMCproject\instances\GTNHRC2\.minecraft` |
-| **服务端**（本地测试） | `D:\Game\Minecraft\Server\GTNH290RC2` |
+| 更新包输出 | `D:\Develop\Game\update\dsmgtnhupdate\ae`（`pack_config.json` 的 `out`） |
+| **游戏客户端**（导出图标的那个实例） | `D:\Game\Minecraft\MMCproject\instances\GTNH292\.minecraft` |
+| **服务端**（本地测试，进服经 BC 代理 `127.0.0.1:25565`） | `D:\Game\Minecraft\Server\gtnh1\server` |
 | **模拟器** | MuMu，`adb connect 127.0.0.1:5555` |
 
 导出/建库会用到的具体位置：
@@ -294,6 +295,26 @@ adb logcat -d | grep AEMobile                                            # 不�
 `AEMobileApp/src/iconpack.ts`：`PACK_KINDS` / `packInfo()` / `pendingKinds()` / `installOne()`。
 清单格式见 `程序结构.md` 的「三个库都能在线更新」一节。
 
+### 3.7 两种打包模式（整包 / 散文件）
+
+`pack_icons.py` 是独立的打包器，与导出、建库分成两段：
+
+```bash
+python pack_icons.py --out <更新仓库>/ae --mode all       # 两种都出（默认）
+python pack_icons.py --out <更新仓库>/ae --mode sharded   # 只出散文件
+python pack_icons.py --out <更新仓库>/ae --mode single    # 只出整包
+python verify_pack.py --out <更新仓库>/ae --items AEMobileApp/assets/items.db
+```
+
+- **整包**：`icons/items.db` 与 `.gz` 原样分发，App 整包下载后整体替换。
+- **散文件**：物品库按 modid 分组、组内按稳定散列落桶切成小库，每片一个 `.db.gz`，
+  文件名后缀是 gz 内容 sha256 的前 12 位（内容寻址）。单片未压缩上限默认 8MB，
+  实测最大片 gzip 后 6.4MB，低于各 git 平台常见的单文件上限。App 只下载 sha 变动的分片。
+- `--mode all` 出两份清单：`version.json`（散文件，默认）与 `version-single.json`（整包）。
+  两种模式互斥，把 App 的更新源指向哪一份就走哪种。
+- 内容寻址的代价是旧片会残留，打包时默认删除本次清单未引用的分片；要保留加 `--keep-old`。
+- 流体库 2MB、源质库 0.24MB，两种模式下都保持单文件。
+
 ---
 
 ## 4. 必须知道的注意事项（均实际遇到过）
@@ -329,11 +350,9 @@ cd D:/Develop/Game/AEMobildAll/AEMobile && JAVA_HOME=D:/Library/DevelopmentKit/J
 # 手机端
 cd D:/Develop/Game/AEMobildAll/AEMobileApp/android && JAVA_HOME=D:/Library/DevelopmentKit/Java/Zulu/zulu17 ./gradlew assembleRelease
 
-# 本地测试服（D:/Game/Minecraft/Server/GTNH290RC2）
-#   停止服务器：taskkill //F //PID $(netstat -ano | grep :44444 | head -1 | awk '{print $5}')
-#   换 jar 到 mods/aemobile-1.7.10-3.0.0.jar
-#   启动服务器：(sleep 100000 | ./startserver.bat > console.log 2>&1)   ← 必须留 stdin，否则立刻退出
-#   启动约 4 分钟；日志 console.log，编码 GBK
+# 本地测试服（gtnh1，D:/Game/Minecraft/Server/gtnh1/server；启停与维护停服见工作区根 AGENTS.md §3.1.1）
+#   进服必须经 BC 代理 127.0.0.1:25565，直连后端 25500 会被 IP 转发检查拒绝
+#   导出完成后读 <客户端>/.minecraft/dumps/aemobile 验收
 ```
 
 模拟器（MuMu）：`adb connect 127.0.0.1:5555` **经常掉线**，每条 adb 命令前重连一次；
