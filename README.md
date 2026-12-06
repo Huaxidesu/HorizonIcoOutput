@@ -1,10 +1,12 @@
 # AEMobile 图标库
 
-| 仓库                                                                      | 是什么                          |
-| ----------------------------------------------------------------------- | ---------------------------- |
-| [AEMobile](https://github.com/Huaxidesu/AEMobile)                       | 服务端 mod：AE 监控器、TCP 服务、图标导出命令 |
-| [AEMobileApp](https://github.com/Huaxidesu/AEMobileApp)                 | 手机端 App：AE 监控、物品 / 流体 / 源质终端 |
-| **[AEMobileIcoOutput](https://github.com/Huaxidesu/AEMobileIcoOutput)** | 图标库维护包（本仓库）：导出、建库、出包脚本       |
+| 仓库 | 是什么 |
+|---|---|
+| [AEMobile](https://github.com/Huaxidesu/AEMobile) | 服务端 mod：AE 监控器、TCP 服务、图标导出命令 |
+| [AEMobileApp](https://github.com/Huaxidesu/AEMobileApp) | 手机端 App：AE 监控、物品 / 流体 / 源质终端、公屏聊天 |
+| **[AEMobileIcoOutput](https://github.com/Huaxidesu/AEMobileIcoOutput)** | 图标库维护包（本仓库）：导出、建库、出包脚本 |
+| [AEMobileBridge](https://github.com/Huaxidesu/AEMobileBridge) | 代理插件（BungeeCord）：App 命令桥、TAB 样式下发、超长聊天守卫 |
+| [AEMobileChat](https://github.com/Huaxidesu/AEMobileChat) | 聊天增强与跨服转发 mod：富文本格式化、跨服转发、成就公告 |
 
 AEMobile 是 GTNH 的手机端物品终端。这个仓库存放它的**图标数据工具**：从游戏里导出物品 / 流体 / 源质图标，建成本地库，再分发给玩家。
 

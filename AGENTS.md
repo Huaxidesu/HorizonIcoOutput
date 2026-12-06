@@ -70,6 +70,8 @@ wc -l "$D/aspect-images.tsv"      # ~70；没有就是 mod 太旧
 python update_packs.py --note "GTNH 2.9.1 图标"
 ```
 
+默认同时产出两种包（整包 + 散文件）。只要其中一种时加 `--pack-mode single` 或 `--pack-mode sharded`。
+
 关注输出里这几行，异常值按第 4 节排查：
 
 - `有图 N 条（图集 X 条，jar 兜底 Y 条…）` —— 图集那条应占多数
@@ -167,16 +169,13 @@ python update_packs.py --note "GTNH 2.9.1 图标"
 | 流体 | `scripts/build_fluid_names.py <GT 汉化> .../assets/fluids.db`<br>`scripts/build_fluid_icons.py <mods> --db .../assets/fluids.db --colors <dumps>/fluid-colors.tsv` | 1 秒 + 2 秒 |
 | 源质 | `scripts/build_aspects.py <客户端 mods> [--colors <dumps>/aspect-colors.tsv] .../assets/essentia.db` | 3 秒 |
 | 同步 | 三个库的 sha256 写回 `AEMobileApp/src/iconpack.ts` 的 `BUILTIN_SHAS` | 1 秒 |
-| 打包 | `AEMobileApp/buildiconpack.py --out <更新仓库>/ae` | ~2 分钟（186MB 库要 gzip） |
+| 打包 | `pack_icons.py --out <更新目录> --mode all` | ~10 秒（整包 gzip + 分片） |
 
 只更新某几库：`--only essentia` / `--only fluids,essentia --no-pack`。
 
-### 0.4 推送 + 出包
+### 0.4 出包（在线更新渠道已弃用，见根目录 `AGENTS.md` §2）
 
 ```bash
-# 更新仓库（App 的在线更新从这里拉）
-cd D:/Develop/Game/update/dsmgtnhupdate && git add ae && git commit -m "图标库 ..." && git push
-
 # 需要随包分发时再出 APK
 cd D:/Develop/Game/AEMobildAll/AEMobileApp/android
 JAVA_HOME=D:/Library/DevelopmentKit/Java/Zulu/zulu17 ./gradlew assembleRelease
@@ -206,8 +205,8 @@ D:/Develop/Game/AEMobildAll/
 └── tools/               建库脚本的**主副本**（本目录 scripts/ 是副本）
 ```
 
-图标数据（`items.db` / `fluids.db` / `essentia.db`）在 `AEMobileApp/assets/`，
-更新包生成到 `D:/Develop/Game/update/dsmgtnhupdate/ae`（Gitea 的 `dsmgtnhupdate` 仓库）。
+图标数据（`items.db` / `fluids.db` / `essentia.db`）在 `AEMobileApp/assets/`。
+在线更新包渠道已弃用（见根目录 `AGENTS.md` §2），图标库不再推送到远端仓库。
 
 ### 本机路径（2026-10-29 核对，换机器只改 `pack_config.json`）
 
@@ -215,7 +214,7 @@ D:/Develop/Game/AEMobildAll/
 |---|---|
 | 工作根目录 | `D:\Develop\Game\AEMobildAll` |
 | 图标库本地副本（**不进 git**） | `D:\Develop\Game\AEMobildAll\iconpack`（`embed_pack.py` 默认从此处取） |
-| 更新包输出 | `D:\Develop\Game\update\dsmgtnhupdate\ae` |
+| 更新包输出 | **已弃用**（原在线更新渠道停用，见根目录 `AGENTS.md` §2） |
 | **游戏客户端**（导出图标的那个实例） | `D:\Game\Minecraft\MMCproject\instances\GTNHRC2\.minecraft` |
 | **服务端**（本地测试） | `D:\Game\Minecraft\Server\GTNH290RC2` |
 | **模拟器** | MuMu，`adb connect 127.0.0.1:5555` |

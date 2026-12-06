@@ -280,6 +280,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--only', default='items,fluids,essentia', help='只更新这几库，逗号分隔')
     ap.add_argument('--no-pack', action='store_true', help='不生成在线更新包')
+    ap.add_argument('--pack-mode', default='all', choices=('single', 'sharded', 'all'),
+                    help='出包模式：single 整包 / sharded 散文件 / all 两种都出（默认）')
+    ap.add_argument('--shard-size', type=int, default=None,
+                    help='散文件模式的单片未压缩上限（字节），默认 8MB')
     ap.add_argument('--no-sha', action='store_true', help='不自动改 iconpack.ts 里的 sha256')
     ap.add_argument('--note', default='', help='更新说明，写进 version.json')
     ap.add_argument('--out', default=None, help='更新仓库的 ae/ 目录')
@@ -322,10 +326,13 @@ def main():
 
     if not args.no_pack:
         out = args.out or CFG['out']
-        cmd = [sys.executable, os.path.join(CFG['project'], 'AEMobileApp', 'buildiconpack.py'),
-               '--out', out]
+        cmd = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                            'pack_icons.py'),
+               '--out', out, '--mode', args.pack_mode]
         if args.note:
             cmd += ['--note', args.note]
+        if args.shard_size:
+            cmd += ['--shard-size', str(args.shard_size)]
         run(cmd)
 
     print('\n完成。')
