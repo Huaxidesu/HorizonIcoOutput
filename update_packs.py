@@ -52,7 +52,7 @@ CONFIG = {
     # 换了机器又不想自动找，就在 pack_config.json 里硬编码，或命令行 --lang
     'lang': '',
     # 在线更新仓库里的 ae/ 目录
-    'out': r'D:/Develop/Game/update/dsmgtnhupdate/ae',
+    'out': r'D:/Develop/Game/update/GTNH290update/ae',
 }
 
 DB = {

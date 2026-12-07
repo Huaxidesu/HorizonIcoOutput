@@ -206,8 +206,9 @@ D:/Develop/Game/AEMobildAll/
 ```
 
 图标数据（`items.db` / `fluids.db` / `essentia.db`）在 `AEMobileApp/assets/`。
-图标库不进公开仓库，通过自建更新源分发：产物推到 `D:\Develop\Game\update\dsmgtnhupdate\ae`
-（远端 `git.dafeimao.net/huaxidesu/dsmgtnhupdate`；推送走 SSH，HTTPS 口令认证会失败）。
+图标库不进公开仓库，通过自建更新源分发：产物推到 `D:\Develop\Game\update\GTNH290update\ae`
+（远端 `git.dafeimao.net/dsmnh/GTNH290update`，与整合包清单同仓库但目录分开；
+推送走 SSH，HTTPS 口令认证会失败）。
 
 ### 本机路径（2026-10-29 核对，换机器只改 `pack_config.json`）
 
@@ -215,7 +216,7 @@ D:/Develop/Game/AEMobildAll/
 |---|---|
 | 工作根目录 | `D:\Develop\Game\AEMobildAll` |
 | 图标库本地副本（**不进 git**） | `D:\Develop\Game\AEMobildAll\iconpack`（`embed_pack.py` 默认从此处取） |
-| 更新包输出 | `D:\Develop\Game\update\dsmgtnhupdate\ae`（`pack_config.json` 的 `out`） |
+| 更新包输出 | `D:\Develop\Game\update\GTNH290update\ae`（`pack_config.json` 的 `out`） |
 | **游戏客户端**（导出图标的那个实例） | `D:\Game\Minecraft\MMCproject\instances\GTNH292\.minecraft` |
 | **服务端**（本地测试，进服经 BC 代理 `127.0.0.1:25565`） | `D:\Game\Minecraft\Server\gtnh1\server` |
 | **模拟器** | MuMu，`adb connect 127.0.0.1:5555` |
@@ -300,10 +301,10 @@ adb logcat -d | grep AEMobile                                            # 不�
 `pack_icons.py` 是独立的打包器，与导出、建库分成两段：
 
 ```bash
-python pack_icons.py --out <更新仓库>/ae --mode all       # 两种都出（默认）
-python pack_icons.py --out <更新仓库>/ae --mode sharded   # 只出散文件
-python pack_icons.py --out <更新仓库>/ae --mode single    # 只出整包
-python verify_pack.py --out <更新仓库>/ae --items AEMobileApp/assets/items.db
+python pack_icons.py --out D:/Develop/Game/update/GTNH290update/ae --mode all   # 两种都出（默认）
+python pack_icons.py --out ... --mode sharded   # 只出散文件
+python pack_icons.py --out ... --mode single    # 只出整包
+python verify_pack.py --out ... --items AEMobileApp/assets/items.db
 ```
 
 - **整包**：`icons/items.db` 与 `.gz` 原样分发，App 整包下载后整体替换。
