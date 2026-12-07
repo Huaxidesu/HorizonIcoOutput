@@ -210,6 +210,9 @@ D:/Develop/Game/AEMobildAll/
 （远端 `git.dafeimao.net/dsmnh/GTNH290update`，与整合包清单同仓库但目录分开；
 推送走 SSH，HTTPS 口令认证会失败）。
 
+**散文件分片的意义**：单片 gzip 后最大 6.4MB，低于各 git 平台常见的单文件上限，
+因此可以放到有单文件大小限制的镜像或 CDN 上分发；整包 `icons/items.db`（约 194MB）只能走主站。
+
 ### 本机路径（2026-10-29 核对，换机器只改 `pack_config.json`）
 
 | 是什么 | 路径 |
