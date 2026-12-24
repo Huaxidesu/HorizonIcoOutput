@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """生成「配置包」zip：玩家导入后一次拿到服务器地址 + 线路列表 + 图标源。
 
-用法（在 AEMobileIcoOutput 目录下）：
+用法（在 HorizonIcoOutput 目录下）：
     python make_bundle.py --ip mc.example.com --icon-source https://cdn.example.com/ae/version.json --out dist
     python make_bundle.py --from-server-list servers.json --out dist
 
-产物：<out>/aemobile-config.zip
+产物：<out>/horizon-config.zip
     config.json    默认服务器 + 图标源 + 服务器列表源
     servers.json   线路列表（可选）
     README.txt     给玩家的说明
@@ -19,11 +19,11 @@ import json
 import os
 import zipfile
 
-README = """AEMobile 配置包
+README = """Horizon 配置包
 ================
 
 用法：
-1. 装好 AEMobile，第一次打开会停在「首次使用」页
+1. 装好 Horizon，第一次打开会停在「首次使用」页
 2. 点「选择配置文件（.zip）」，选这个压缩包
 3. 导入后点「下载图标库」（第一次约 186MB，之后只下变化的部分）
 
@@ -42,7 +42,7 @@ def main():
     ap.add_argument('--server-list', default='', help='服务器列表 servers.json 的直链')
     ap.add_argument('--from-server-list', default='', help='把本地的 servers.json 一起打进包里')
     ap.add_argument('--out', default='dist', help='输出目录')
-    ap.add_argument('--filename', default='aemobile-config.zip')
+    ap.add_argument('--filename', default='horizon-config.zip')
     args = ap.parse_args()
 
     config = {

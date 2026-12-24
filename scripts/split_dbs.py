@@ -3,7 +3,7 @@
 
 用法：python tools/split_dbs.py [--src <itempanel.db>] [--out <输出目录>] [--lang <GT 汉化>]
 
-产出（默认写到 AEMobileApp/assets/）：
+产出（默认写到 HorizonApp/assets/）：
   items.db      item_panel（物品名/meta/显示名/图标）        —— 唯一的大文件，单独更新
   fluids.db     fluid_container（流体→容器物品）+ fluid_name（流体中文名）
   essentia.db   aspect（源质 tag/中文名/图标）
@@ -18,7 +18,7 @@ import sqlite3
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APP = os.path.join(ROOT, 'AEMobileApp')
+APP = os.path.join(ROOT, 'HorizonApp')
 
 
 def read_ts_aspects(path):

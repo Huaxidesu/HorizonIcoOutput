@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """校验打包产物：分片能不能拼回原库、清单对不对。
 
-用法（在 AEMobileIcoOutput 目录下）：
+用法（在 HorizonIcoOutput 目录下）：
     python verify_pack.py --out <更新目录>/ae
     python verify_pack.py --out ... --items <原库 items.db>   # 顺带逐项比对内容
 

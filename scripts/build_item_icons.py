@@ -4,7 +4,7 @@
 用法：
     python tools/build_item_icons.py <dumps 目录> [--db <itempanel.db>] [--dry]
 
-<dumps 目录> 就是 `/aemobileicons dumpicons` 产出的目录（里面有 manifest.jsonl 和 <modid>/*.png）。
+<dumps 目录> 就是 `/horizonicons dumpicons` 产出的目录（里面有 manifest.jsonl 和 <modid>/*.png）。
 - 已有 (item_name, item_meta) 的：只覆盖 icon（和空着的 dname），不修改其它行
 - 没有的：新增一行
 - `--dry` 只统计不写库
@@ -126,7 +126,7 @@ def main():
         print(__doc__)
         return
     dump_dir = sys.argv[1]
-    db_path = 'AEMobileApp/assets/items.db'
+    db_path = 'HorizonApp/assets/items.db'
     dry = '--dry' in sys.argv
     if '--db' in sys.argv:
         db_path = sys.argv[sys.argv.index('--db') + 1]

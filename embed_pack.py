@@ -1,19 +1,19 @@
 # -*- coding: utf-8 -*-
 """把图标库「编译进」APK：服主想给玩家一个开箱即用的安装包时用。
 
-用法（在 AEMobileIcoOutput 目录下）：
+用法（在 HorizonIcoOutput 目录下）：
     python embed_pack.py                       # 用 AEMobildAll/iconpack 里的三个库
     python embed_pack.py --src <库目录>
     python embed_pack.py --app <App 目录>      # 指定别的副本（深空矩阵构建副本）
     python embed_pack.py --restore [--app ...]  # 还原成「不内置」
 
 做的事：
-  1. 把 items.db / fluids.db / essentia.db 复制到 AEMobileApp/assets/
-  2. 重写 AEMobileApp/src/bundled.ts，写入 require + 各自的 sha256
+  1. 把 items.db / fluids.db / essentia.db 复制到 HorizonApp/assets/
+  2. 重写 HorizonApp/src/bundled.ts，写入 require + 各自的 sha256
   3. 之后照常 `./gradlew assembleRelease`，装出来的 APK 首次启动就有图标，不用联网
 
 ⚠️ 内置的图标是各模组的艺术作品，**只在自己分发时用**，不要提交到公开仓库
-   （AEMobileApp/.gitignore 已经忽略 /assets/*.db）。
+   （HorizonApp/.gitignore 已经忽略 /assets/*.db）。
 """
 import argparse
 import hashlib
@@ -22,7 +22,7 @@ import os
 import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # AEMobildAll
-APP = os.path.join(ROOT, 'AEMobileApp')
+APP = os.path.join(ROOT, 'HorizonApp')
 ASSETS = os.path.join(APP, 'assets')
 BUNDLED_TS = os.path.join(APP, 'src', 'bundled.ts')
 
@@ -95,7 +95,7 @@ def embed(src):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--src', default=os.path.join(ROOT, 'iconpack'), help='三个库所在目录')
-    ap.add_argument('--app', default=None, help='App 目录，默认 AEMobildAll/AEMobileApp')
+    ap.add_argument('--app', default=None, help='App 目录，默认 AEMobildAll/HorizonApp')
     ap.add_argument('--restore', action='store_true', help='还原成不内置')
     args = ap.parse_args()
     if args.app:

@@ -2,7 +2,7 @@
 """图标库打包器：把建好的库打成 App 可下载的更新包。
 
 导出与打包是两个独立阶段：
-  1. 导出 / 建库 —— mod 的 /aemobileicons dump 产出 PNG，scripts/ 下的脚本建成 .db
+  1. 导出 / 建库 —— mod 的 /horizonicons dump 产出 PNG，scripts/ 下的脚本建成 .db
   2. 打包（本脚本）—— 把 .db 打成更新包，模式二选一
 
 两种模式（App 侧也只认一种）：
@@ -10,7 +10,7 @@
   sharded  散文件：items.db 按 modid 分桶切片，App 只下载变动的分片后本地合并。
            流体库 2.0MB、源质库 0.24MB 本身不大，两种模式下都保持单文件。
 
-用法（在 AEMobileIcoOutput 目录下）：
+用法（在 HorizonIcoOutput 目录下）：
     python pack_icons.py --out <更新目录>/ae --mode all       # 两种都出（默认）
     python pack_icons.py --out <更新目录>/ae --mode sharded   # 只出散文件包
     python pack_icons.py --out <更新目录>/ae --mode single    # 只出整包
@@ -48,7 +48,7 @@ import time
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(BASE)
-ASSETS = os.path.join(ROOT, "AEMobileApp", "assets")
+ASSETS = os.path.join(ROOT, "HorizonApp", "assets")
 DEFAULT_ITEMS = os.path.join(ASSETS, "items.db")
 DEFAULT_FLUIDS = os.path.join(ASSETS, "fluids.db")
 DEFAULT_ESSENTIA = os.path.join(ASSETS, "essentia.db")
@@ -61,7 +61,7 @@ SHARD_WARN_BYTES = 9 * 1024 * 1024
 
 SHARD_DIR = "icons/shards"
 
-# 列顺序与 AEMobileApp/src/db.ts 的查询、scripts/build_item_icons.py 的建表一致
+# 列顺序与 HorizonApp/src/db.ts 的查询、scripts/build_item_icons.py 的建表一致
 ITEM_COLUMNS = ("item_name", "item_id", "item_meta", "has_nbt", "dname", "icon")
 
 
@@ -294,7 +294,7 @@ def writeManifest(path, manifest):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--items", default=DEFAULT_ITEMS, help="物品库（默认 AEMobileApp/assets/items.db）")
+    ap.add_argument("--items", default=DEFAULT_ITEMS, help="物品库（默认 HorizonApp/assets/items.db）")
     ap.add_argument("--fluids", default=DEFAULT_FLUIDS, help="流体库")
     ap.add_argument("--essentia", default=DEFAULT_ESSENTIA, help="源质库")
     ap.add_argument("--out", required=True, help="更新仓库里的输出目录，如 .../ae")

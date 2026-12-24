@@ -1,17 +1,19 @@
-# AEMobile 图标库
+# Horizon 图标库
 
 | 仓库 | 是什么 |
 |---|---|
-| [AEMobile](https://github.com/Huaxidesu/AEMobile) | 服务端 mod：AE 监控器、TCP 服务、图标导出命令 |
-| [AEMobileApp](https://github.com/Huaxidesu/AEMobileApp) | 手机端 App：AE 监控、物品 / 流体 / 源质终端、公屏聊天 |
-| **[AEMobileIcoOutput](https://github.com/Huaxidesu/AEMobileIcoOutput)** | 图标库维护包（本仓库）：导出、建库、出包脚本 |
-| [AEMobileBridge](https://github.com/Huaxidesu/AEMobileBridge) | 代理插件（BungeeCord）：App 命令桥、TAB 样式下发、超长聊天守卫 |
-| [AEMobileChat](https://github.com/Huaxidesu/AEMobileChat) | 聊天增强与跨服转发 mod：富文本格式化、跨服转发、成就公告 |
+| [Horizon](https://github.com/Huaxidesu/Horizon) | 服务端 mod：AE 监控器、TCP 服务、图标导出命令 |
+| [HorizonApp](https://github.com/Huaxidesu/HorizonApp) | 手机端 App：AE 监控、物品 / 流体 / 源质终端、公屏聊天 |
+| **[HorizonIcoOutput](https://github.com/Huaxidesu/HorizonIcoOutput)** | 图标库维护包（本仓库）：导出、建库、出包脚本 |
+| [HorizonBridge](https://github.com/Huaxidesu/HorizonBridge) | 代理插件（BungeeCord）：App 命令桥、TAB 样式下发、超长聊天守卫 |
+| [HorizonChat](https://github.com/Huaxidesu/HorizonChat) | 聊天增强与跨服转发 mod：富文本格式化、跨服转发、成就公告 |
 
-AEMobile 是 GTNH 的手机端物品终端。这个仓库存放它的**图标数据工具**：从游戏里导出物品 / 流体 / 源质图标，建成本地库，再分发给玩家。
+Horizon 是 GTNH 的手机端物品终端。这个仓库存放它的**图标数据工具**：从游戏里导出物品 / 流体 / 源质图标，建成本地库，再分发给玩家。
 
 > **App 不内置图标库，也没有预设服务器。** 图标是各模组的艺术作品，不随安装包分发。
 > 分发方式有三种，见 §0；**不搭更新服务器也能用**。
+
+游戏内图标导出命令新主名为 `/horizonicons`，旧 `/aemobileicons` 永久保留为兼容别名，子命令与导出目录结构不变。仓库改名后脚本的默认 App 目录改为 `HorizonApp`，生成的数据格式和 `dumps/aemobile/` 原始导出路径保持兼容。
 
 ## AI 工具入口
 
@@ -47,7 +49,7 @@ AEMobile 是 GTNH 的手机端物品终端。这个仓库存放它的**图标数
 
 ### 1.1 前提
 
-- 客户端装了 AEMobile mod（服务端和客户端是同一个 jar）。
+- 客户端装了 Horizon mod（服务端和客户端是同一个 jar）。
 - **进入世界**（不是主菜单），等 NEI 物品面板加载完，再执行命令。
 - 新版本换过 GTNH 整合包时，先确认 `mods/` 里的 jar 是新的：jar 在游戏启动时才加载，
   旧 jar 不会认识新命令。
@@ -55,21 +57,21 @@ AEMobile 是 GTNH 的手机端物品终端。这个仓库存放它的**图标数
 ### 1.2 命令
 
 ```
-/aemobileicons dump all [尺寸]          三样一起：物品图标 + 流体颜色 + 源质颜色
-/aemobileicons dump items [尺寸]        只导物品图标（默认 128px）
-/aemobileicons dump fluids              只导流体颜色表 + 图集快照
-/aemobileicons dump aspects             只导源质颜色表 + 贴图路径表
-/aemobileicons dumpicons [list] [尺寸]  旧入口 = dump items（list：只导清单里的物品）
-/aemobileicons dumpcolors               旧入口 = dump fluids aspects
+/horizonicons dump all [尺寸]          三样一起：物品图标 + 流体颜色 + 源质颜色
+/horizonicons dump items [尺寸]        只导物品图标（默认 128px）
+/horizonicons dump fluids              只导流体颜色表 + 图集快照
+/horizonicons dump aspects             只导源质颜色表 + 贴图路径表
+/horizonicons dumpicons [list] [尺寸]  旧入口 = dump items（list：只导清单里的物品）
+/horizonicons dumpcolors               旧入口 = dump fluids aspects
 ```
 
 | 需求 | 用哪条 | 说明 |
 | --- | --- | --- |
-| 换 GTNH 版本后全套更新 | `/aemobileicons dump all` | 物品那一步会花屏，可按 Esc 中止 |
-| 只补物品图标 | `/aemobileicons dump items 64` | 64px 体积减半，手机上会略糊 |
-| 只补流体 | `/aemobileicons dump fluids` | 秒级，一并写入 `atlas.raw` |
-| 只补源质 | `/aemobileicons dump aspects` | 秒级，一并写入 `aspect-images.tsv` |
-| 补清单里的少数物品 | `/aemobileicons dumpicons list` | 清单在 `config/aemobile-dump-items.txt` |
+| 换 GTNH 版本后全套更新 | `/horizonicons dump all` | 物品那一步会花屏，可按 Esc 中止 |
+| 只补物品图标 | `/horizonicons dump items 64` | 64px 体积减半，手机上会略糊 |
+| 只补流体 | `/horizonicons dump fluids` | 秒级，一并写入 `atlas.raw` |
+| 只补源质 | `/horizonicons dump aspects` | 秒级，一并写入 `aspect-images.tsv` |
+| 补清单里的少数物品 | `/horizonicons dumpicons list` | 清单在 `config/aemobile-dump-items.txt` |
 
 只有物品会经过 GL 渲染，所以会花屏；流体和源质是纯文件 IO，不会阻塞游戏。
 
@@ -115,7 +117,7 @@ AEMobile 是 GTNH 的手机端物品终端。这个仓库存放它的**图标数
 先把本机路径记下来（会写到 `pack_config.json`，该文件不入库）：
 
 ```bash
-cd AEMobileIcoOutput
+cd HorizonIcoOutput
 python update_packs.py --only essentia --no-pack --no-sha --save-config
 ```
 
@@ -145,7 +147,7 @@ python update_packs.py --note "GTNH 2.9.1 图标"
 | 物品 | `scripts/build_item_icons.py <dumps> --rebuild` | 约 30 秒 |
 | 流体 | 建中文名 + 按图集坐标裁图标 | 约 3 秒 |
 | 源质 | 按 `aspect-images.tsv` 取图 + 烘颜色 | 约 3 秒 |
-| 同步 | 三个库的 sha256 写回 `AEMobileApp/src/iconpack.ts` | 1 秒 |
+| 同步 | 三个库的 sha256 写回 `HorizonApp/src/iconpack.ts` | 1 秒 |
 | 备份 | 把三个库同步一份到 `AEMobildAll/iconpack/` | 视磁盘 |
 | 打包 | `pack_icons.py --out <更新仓库>/ae --mode all` | 约 10 秒（整包 gzip + 分片） |
 
@@ -214,7 +216,7 @@ App 目前下载**未压缩的 `.db`**，`.gz` 是备用产物。
 4. 取 `version.json` 的直链：
 
    ```
-   https://git.example.com/<用户名>/aemobile-icons/raw/branch/main/ae/version.json
+   https://git.example.com/<用户名>/horizon-icons/raw/branch/main/ae/version.json
    ```
 
    - 网页地址里的 `/src/branch/main/...` 也能填，App 会自动换成 `/raw/branch/`。
@@ -258,7 +260,7 @@ App 目前下载**未压缩的 `.db`**，`.gz` 是备用产物。
 ### 4.1 把库写进 App
 
 ```bash
-cd AEMobileIcoOutput
+cd HorizonIcoOutput
 python embed_pack.py
 ```
 
@@ -267,13 +269,13 @@ python embed_pack.py
 
 它会做两件事：
 
-- 把 `items.db` / `fluids.db` / `essentia.db` 复制到 `AEMobileApp/assets/`；
-- 重写 `AEMobileApp/src/bundled.ts`，写入三个库的 `require` 和 sha256。
+- 把 `items.db` / `fluids.db` / `essentia.db` 复制到 `HorizonApp/assets/`；
+- 重写 `HorizonApp/src/bundled.ts`，写入三个库的 `require` 和 sha256。
 
 ### 4.2 打包
 
 ```bash
-cd ../AEMobileApp/android
+cd ../HorizonApp/android
 ./gradlew assembleRelease
 ```
 
@@ -285,26 +287,26 @@ cd ../AEMobileApp/android
 
 ```bash
 adb install -r app/build/outputs/apk/release/app-release.apk
-adb shell sha256sum /data/data/dev.youtiao.aemonitor/files/SQLite/*.db
-adb logcat -d | grep AEMobile
+adb shell sha256sum /data/data/dev.dsmnh.horizon.app/files/SQLite/*.db
+adb logcat -d | grep Horizon
 ```
 
-- 设备上三个库的 sha256 要和本地 `AEMobileApp/assets/*.db` 对得上。
+- 设备上三个库的 sha256 要和本地 `HorizonApp/assets/*.db` 对得上。
 - `logcat` 里不能有 `attach-fail` / `fluid-icon-fail`。
 - 打开 App，切到「流体」「源质」筛选，确认不是色块或问号。
 
-`adb install -r` 会保留旧数据；换库后如果界面没变化，先 `adb shell pm clear dev.youtiao.aemonitor`
+`adb install -r` 会保留旧数据；换库后如果界面没变化，先 `adb shell pm clear dev.dsmnh.horizon.app`
 或卸载重装再判断。
 
 ### 4.4 出完包还原
 
 ```bash
-cd AEMobileIcoOutput
+cd HorizonIcoOutput
 python embed_pack.py --restore
 ```
 
-`--restore` 会删掉 `AEMobileApp/assets/*.db` 并把 `bundled.ts` 置空。
-**不要把图标库提交进公开仓库**（`AEMobileApp/.gitignore` 已忽略 `/assets/*.db`）：
+`--restore` 会删掉 `HorizonApp/assets/*.db` 并把 `bundled.ts` 置空。
+**不要把图标库提交进公开仓库**（`HorizonApp/.gitignore` 已忽略 `/assets/*.db`）：
 
 - 图标是各模组作者的作品，只在自己分发 APK 时内置；
 - 这个 APK 也只能自己分发，不要传到公开仓库或应用商店。
@@ -316,16 +318,16 @@ python embed_pack.py --restore
 配置包是用来**免去玩家手填服务器地址**的，几 KB，不含图标库。
 
 ```bash
-cd AEMobileIcoOutput
+cd HorizonIcoOutput
 python make_bundle.py \
     --ip mc.example.com \
     --name "主服务器" \
-    --icon-source https://git.example.com/<用户名>/aemobile-icons/raw/branch/main/ae/version.json \
+    --icon-source https://git.example.com/<用户名>/horizon-icons/raw/branch/main/ae/version.json \
     --from-server-list servers.json \
     --out dist
 ```
 
-产物 `dist/aemobile-config.zip`，里面是：
+产物 `dist/horizon-config.zip`，里面是：
 
 ```
 config.json     默认服务器 + 图标源 + 服务器列表源
@@ -360,7 +362,7 @@ README.txt      给玩家的说明
 ## 6. 目录与脚本
 
 ```
-AEMobileIcoOutput/
+HorizonIcoOutput/
 ├── README.md          本文件：导出、建库、分发
 ├── AGENTS.md          维护者 / AI 工作指引（完整流程、注意事项、验收、提交规范）
 ├── update_packs.py    一键重建三个库 + 同步 sha256 + 生成更新包
@@ -374,8 +376,8 @@ AEMobileIcoOutput/
 
 ```
 AEMobildAll/iconpack/{items,fluids,essentia}.db     本地库副本，embed_pack.py 默认从此处取
-AEMobileApp/assets/*.db                             出 APK 时临时放库，不入库
-AEMobileApp/src/bundled.ts                          内置包的 sha256 标记，由 embed_pack.py 生成
+HorizonApp/assets/*.db                             出 APK 时临时放库，不入库
+HorizonApp/src/bundled.ts                          内置包的 sha256 标记，由 embed_pack.py 生成
 ```
 
 ---
@@ -396,10 +398,10 @@ A：依次检查：地址是不是 `raw` 直链（不是网页 `/src/` 页面）
 
 **Q：物品页有图标空白？**
 A：那个「物品名 + meta」没被导出过。维护者重新执行一次全量导出即可
-（`/aemobileicons dump all` 或补清单）。
+（`/horizonicons dump all` 或补清单）。
 
 **Q：流体是灰白的？**
-A：未执行 `/aemobileicons dump fluids`，缺 `atlas.raw`，只能退回「jar 灰度图 × 颜色」。
+A：未执行 `/horizonicons dump fluids`，缺 `atlas.raw`，只能退回「jar 灰度图 × 颜色」。
 重新执行一次导出，确认 `atlas.raw` 大小是 `8192 × 8192 × 4`。
 
 **Q：源质显示问号？**

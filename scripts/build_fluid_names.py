@@ -17,7 +17,7 @@ def main():
         print(__doc__)
         return
     src_path = sys.argv[1]
-    db_path = sys.argv[2] if len(sys.argv) > 2 else 'AEMobileApp/assets/fluids.db'
+    db_path = sys.argv[2] if len(sys.argv) > 2 else 'HorizonApp/assets/fluids.db'
 
     src = io.open(src_path, encoding='utf-8').read()
     names = {}
